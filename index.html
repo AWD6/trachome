@@ -60,7 +60,7 @@
       </div>
       <div class="header-actions">
         <div class="pdpa-id-pill">
-          <span>🆔 TH ID:</span>
+          <span>TH ID:</span>
           <strong id="headerPatientId">TH-841029</strong>
         </div>
         <div class="pdpa-id-pill">
@@ -68,10 +68,10 @@
           <strong id="headerTubeName">ท่อโลหะ Jackson</strong>
         </div>
         <button class="btn-auth-top" onclick="openAuthModal()">
-          <span>👤</span> บัญชีผู้ใช้งาน
+          บัญชีผู้ใช้งาน
         </button>
         <button class="btn-sos-top" onclick="switchTab('safety')">
-          <span>🚨</span> ฉุกเฉิน / เทียบสีเสมหะ
+          ฉุกเฉิน / เทียบสีเสมหะ
         </button>
       </div>
     </div>
@@ -108,25 +108,52 @@
   <main class="container">
 
     <!-- ================================================================= -->
-    <!-- TAB 1: FULL-SCREEN 3D MANNEQUIN TUBE EXPLORER                     -->
+    <!-- TAB 1: FULL-SCREEN 3D MANNEQUIN TUBE EXPLORER -->
     <!-- ================================================================= -->
     <section id="view-tubes" class="view-section active">
       <div class="card">
-        <!-- 4 Tube Type Selector Strip -->
+        <!-- Clinical Overview from dock tube care -->
+        <div class="doc-info-banner">
+          <div class="doc-info-title">
+            <span>ความรู้พื้นฐานการดูแลท่อหลอดลมคอ (อ้างอิงคู่มือการดูแลท่อหลอดลมคอ)</span>
+            <span class="badge badge-teal">2 ชนิดหลัก: Jackson &amp; Shiley</span>
+          </div>
+          <p class="doc-info-desc">
+            <strong>การเจาะคอ</strong> คือ การผ่าตัดใส่ท่อเจาะคอสร้างทางติดต่อระหว่างหลอดลมกับผิวหนังบริเวณด้านหน้าของลำคอ เพื่อให้อากาศผ่านเข้าสู่ปอดโดยไม่ต้องผ่านช่องจมูกและลำคอส่วนบน
+            <span class="doc-indication-chips">
+              <span class="badge badge-blue">Respiratory failure</span>
+              <span class="badge badge-blue">Airway obstruction</span>
+              <span class="badge badge-blue">Airway protection</span>
+              <span class="badge badge-blue">ขับสารคัดหลั่งไม่เต็มประสิทธิภาพ</span>
+            </span>
+          </p>
+        </div>
+
+        <!-- 2 Primary Tube Types from dock tube care (Jackson & Shiley) -->
         <div class="tube-selector-strip" id="tubeSelectorStrip"></div>
 
-        <!-- FULL-SCREEN 3D MANNEQUIN VIEWPORT -->
+        <!-- FULL-SCREEN 3D MANNEQUIN VIEWPORT WITH 4-STAGE LEARNING FLOW -->
         <div class="viewport-3d-full">
           <div class="hud-top-bar">
             <div class="hud-step-pills" id="lab3dModulePills"></div>
-            <div style="display:flex; align-items:center; gap:0.5rem;">
-              <span class="phase-status-pill" id="lab3dPhaseBadge">พร้อมฝึกปฏิบัติบนอุปกรณ์ 3 มิติ</span>
-              <button class="hud-step-btn" onclick="replayLab3dDemo()">🔊 ฟังซ้ำ</button>
+            <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+              <button type="button" class="hud-step-btn sim-mode-toggle-btn" onclick="toggleSimVisualMode()">หุ่นเสมือนจริง</button>
+              <span class="phase-status-pill" id="lab3dPhaseBadge">1. วิดีโอสาธิต</span>
+              <button class="hud-step-btn" onclick="replayLab3dDemo()">ฟังซ้ำ / ดูใหม่</button>
             </div>
           </div>
 
-          <!-- Center 3D Medical Mannequin with Tracheostomy Tube at the Neck -->
+          <!-- 4-Stage Learning Flow Bar: Video -> Simulating -> Practice -> Recorded -->
+          <div class="stage-flow-bar" id="lab4StageFlow"></div>
+
+          <!-- Stage 1: Cut YouTube Demonstration Video -->
+          <div class="yt-video-stage" id="lab3dVideoStage" style="display:none;"></div>
+
+          <!-- Stage 2 & 3: Center 3D Medical Mannequin Simulator & Direct Drag Practice -->
           <div class="mannequin-3d-center" id="mannequin3dLabCanvas"></div>
+
+          <!-- Stage 4: Recorded Completion Confirmation -->
+          <div class="recorded-stage-card" id="lab3dRecordedStage" style="display:none;"></div>
 
           <!-- Bottom In-Screen Interactive Overlay -->
           <div class="inscreen-action-overlay" id="lab3dActionOverlay">
@@ -143,30 +170,33 @@
     </section>
 
     <!-- ================================================================= -->
-    <!-- TAB 2: 3D STEP-BY-STEP DEMONSTRATION & FOLLOW-ALONG               -->
+    <!-- TAB 2: 3D STEP-BY-STEP DEMONSTRATION & FOLLOW-ALONG -->
     <!-- ================================================================= -->
     <section id="view-guided" class="view-section">
       <div class="card">
         <div class="proc-icon-tabs" id="procedureSelector">
-          <button class="proc-card-btn active" data-proc="wound" onclick="selectProcedure('wound')">
-            <span style="font-size:1.3rem;">🩹</span> <div>1. ทำแผลเจาะคอ &amp; ผ้าก๊อซตัว Y</div>
+          <button class="proc-card-btn active" data-proc="inner" onclick="selectProcedure('inner')">
+            <div>1. ล้างท่อชั้นใน (7 ขั้นตอน)</div>
           </button>
-          <button class="proc-card-btn" data-proc="inner" onclick="selectProcedure('inner')">
-            <span style="font-size:1.3rem;">🧼</span> <div>2. ถอด-ล้างท่อชั้นใน &amp; ต้มฆ่าเชื้อ</div>
+          <button class="proc-card-btn" data-proc="wound" onclick="selectProcedure('wound')">
+            <div>2. ทำแผลเจาะคอ (7 ขั้นตอน)</div>
           </button>
           <button class="proc-card-btn" data-proc="suction" onclick="selectProcedure('suction')">
-            <span style="font-size:1.3rem;">🫧</span> <div>3. ดูดเสมหะในรูท่อเจาะคอ</div>
+            <div>3. ดูดเสมหะในรูท่อเจาะคอ</div>
           </button>
           <button class="proc-card-btn" data-proc="humid" onclick="selectProcedure('humid')">
-            <span style="font-size:1.3rem;">💨</span> <div>4. พ่นละอองไอน้ำ</div>
+            <div>4. พ่นละอองไอน้ำ</div>
           </button>
         </div>
+
+        <!-- Equipment & Role/Tube Preparation Strip from dock tube care -->
+        <div id="guidedPrepStrip" class="guided-prep-strip"></div>
 
         <!-- Suction Size & Pressure Selector Strip -->
         <div id="suctionCalculatorBox" style="display:none; margin-bottom:0.85rem;">
           <div style="background:#f1f5f8; border:2px solid #748da3; border-radius:14px; padding:0.75rem 1rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.65rem;">
             <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-              <strong style="color:#2c3947;">📐 เบอร์ท่อผู้ป่วย:</strong>
+              <strong style="color:#2c3947;">เบอร์ท่อผู้ป่วย:</strong>
               <select id="tubeSizeSelect" class="form-control" style="width:auto; font-weight:700;" onchange="updateSuctionCalc()">
                 <option value="neo3">เด็กแรกเกิด NEO 3 / 3.5</option>
                 <option value="neo4">เด็กเล็ก NEO 4 / 4.5</option>
@@ -182,22 +212,33 @@
             <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
               <span class="badge badge-teal" style="font-size:0.88rem; padding:0.35rem 0.8rem;">สายดูด: <strong id="calcCatheterFr" style="margin-left:4px;">เบอร์ 10–12 Fr</strong></span>
               <span class="badge badge-amber" style="font-size:0.88rem; padding:0.35rem 0.8rem;">แรงดัน: <strong id="calcPressureMmhg" style="margin-left:4px;">112–150 mmHg</strong></span>
-              <span class="badge badge-red" style="font-size:0.88rem; padding:0.35rem 0.8rem;">⏱️ ห้ามดูดเกิน 10–15 วินาที</span>
+              <span class="badge badge-red" style="font-size:0.88rem; padding:0.35rem 0.8rem;">ห้ามดูดเกิน 10–15 วินาที</span>
             </div>
           </div>
         </div>
 
-        <!-- FULL-SCREEN 3D MANNEQUIN PROCEDURE THEATER -->
+        <!-- FULL-SCREEN 3D MANNEQUIN PROCEDURE THEATER WITH 4-STAGE LEARNING FLOW -->
         <div class="viewport-3d-full">
           <div class="hud-top-bar">
             <div class="hud-step-pills" id="guidedStepPills"></div>
-            <div style="display:flex; align-items:center; gap:0.5rem;">
-              <span class="phase-status-pill" id="guidedPhaseBadge">พร้อมฝึกปฏิบัติ</span>
-              <button class="hud-step-btn" onclick="replayGuidedStepDemo()">🔊 ฟังซ้ำ</button>
+            <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+              <button type="button" class="hud-step-btn sim-mode-toggle-btn" onclick="toggleSimVisualMode()">หุ่นเสมือนจริง</button>
+              <span class="phase-status-pill" id="guidedPhaseBadge">1. วิดีโอสาธิต</span>
+              <button class="hud-step-btn" onclick="replayGuidedStepDemo()">ฟังซ้ำ / ดูใหม่</button>
             </div>
           </div>
 
+          <!-- 4-Stage Learning Flow Bar: Video -> Simulating -> Practice -> Recorded -->
+          <div class="stage-flow-bar" id="guided4StageFlow"></div>
+
+          <!-- Stage 1: Cut YouTube Demonstration Video -->
+          <div class="yt-video-stage" id="guidedVideoStage" style="display:none;"></div>
+
+          <!-- Stage 2 & 3: 3D Mannequin Simulator & Direct Practice -->
           <div class="mannequin-3d-center" id="guided3dSceneContainer"></div>
+
+          <!-- Stage 4: Recorded Completion Confirmation -->
+          <div class="recorded-stage-card" id="guidedRecordedStage" style="display:none;"></div>
 
           <div class="inscreen-action-overlay" id="guidedActionOverlay">
             <div class="explanation-with-pip">
@@ -209,35 +250,47 @@
             </div>
           </div>
         </div>
+
+        <!-- Clinical References from dock tube care -->
+        <div class="doc-references-box">
+          <div style="font-weight:800; font-size:0.86rem; color:var(--placid-dark); margin-bottom:0.35rem;">เอกสารอ้างอิงทางคลินิก &amp; สื่อวิดีโอสาธิต</div>
+          <ul>
+            <li>คณะอนุกรรมการประกันคุณภาพการดูแลผู้ป่วยใส่ท่อช่วยหายใจ. (2568). <em>การดูแลผู้ป่วยใส่ท่อช่วยหายใจและท่อหลอดลมคอ (วิธีปฏิบัติที่ PMK-WND-014, แก้ไขครั้งที่ 3)</em>. กองการพยาบาล โรงพยาบาลพระมงกุฎเกล้า.</li>
+            <li>หน่วยสร้างเสริมสุขภาพ งานการพยาบาลเวชศาสตร์ป้องกัน ศูนย์การแพทย์กาญจนาภิเษก. (2565). <em>แนวทางการดูแลผู้ป่วยเจาะคอที่บ้าน</em>. คณะแพทยศาสตร์ศิริราชพยาบาล มหาวิทยาลัยมหิดล.</li>
+            <li>Alsunaid, S., Holden, V. K., Kohli, A., Diaz, J., &amp; O'Meara, L. B. (2021). Wound care management: tracheostomy and gastrostomy. <em>Journal of Thoracic Disease</em>, 13(8), 5297–5313.</li>
+            <li>สื่อวิดีโอสาธิต: <a href="https://www.youtube.com/watch?v=7SZfoQDAJTY" target="_blank" rel="noopener noreferrer">การทำความสะอาดท่อเจาะคอ — หน่วยบริการผู้ป่วยที่บ้าน ฝ่ายงานการพยาบาล โรงพยาบาลรามาธิบดี</a></li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <!-- ================================================================= -->
-    <!-- TAB 3: HANDS-ON 3D INTERACTIVE PRACTICE                           -->
+    <!-- TAB 3: HANDS-ON 3D INTERACTIVE PRACTICE -->
     <!-- ================================================================= -->
     <section id="view-sim" class="view-section">
       <div class="card">
         <div class="proc-icon-tabs">
           <button class="proc-card-btn active" id="simTab1" onclick="switchSimStage(1)">
-            <span>🧰</span> <div>ด่าน 1: เลือกอุปกรณ์ไร้เชื้อ <span id="simTick1">⬜</span></div>
+            <div>ด่าน 1: เตรียมอุปกรณ์ล้างท่อ &amp; ทำแผล <span id="simTick1" class="badge badge-blue">รอฝึก</span></div>
           </button>
           <button class="proc-card-btn" id="simTab2" onclick="switchSimStage(2)">
-            <span>🩹</span> <div>ด่าน 2: ลากไม้พันสำลีเช็ดแผล 4 ทิศ <span id="simTick2">⬜</span></div>
+            <div>ด่าน 2: เช็ดแผล 4 ทิศ &amp; รองก๊อซพับครึ่ง <span id="simTick2" class="badge badge-blue">รอฝึก</span></div>
           </button>
           <button class="proc-card-btn" id="simTab3" onclick="switchSimStage(3)">
-            <span>🧼</span> <div>ด่าน 3: ขัดล้าง &amp; หมุนล็อคท่อ <span id="simTick3">⬜</span></div>
+            <div>ด่าน 3: แช่-ล้างท่อชั้นใน &amp; หมุนล็อค <span id="simTick3" class="badge badge-blue">รอฝึก</span></div>
           </button>
           <button class="proc-card-btn" id="simTab4" onclick="switchSimStage(4)">
-            <span>🫧</span> <div>ด่าน 4: ดูดเสมหะในรูท่อเจาะคอ <span id="simTick4">⬜</span></div>
+            <div>ด่าน 4: ดูดเสมหะในรูท่อเจาะคอ <span id="simTick4" class="badge badge-blue">รอฝึก</span></div>
           </button>
         </div>
 
         <div class="viewport-3d-full">
           <div class="hud-top-bar">
             <span class="badge badge-teal" id="simStageHeaderBadge" style="font-size:0.9rem; padding:0.4rem 0.9rem;">ด่านที่ 1 / 4</span>
-            <div style="display:flex; gap:0.5rem; align-items:center;">
+            <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+              <button type="button" class="hud-step-btn sim-mode-toggle-btn" onclick="toggleSimVisualMode()">หุ่นเสมือนจริง</button>
               <span class="phase-status-pill" id="simPhaseBadge">ลงมือทำบนจอ 3 มิติ</span>
-              <button class="hud-step-btn" onclick="speakSimInstruction()">🔊 ฟังคำแนะนำ</button>
+              <button class="hud-step-btn" onclick="speakSimInstruction()">ฟังคำแนะนำ</button>
             </div>
           </div>
 
@@ -248,13 +301,13 @@
     </section>
 
     <!-- ================================================================= -->
-    <!-- TAB 4: REAL CLINICAL SPUTUM & STOMA PHOTOGRAPH COMPARISON         -->
+    <!-- TAB 4: REAL CLINICAL SPUTUM & STOMA PHOTOGRAPH COMPARISON -->
     <!-- ================================================================= -->
     <section id="view-safety" class="view-section">
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.9rem;">
-          <h2 style="font-size:1.18rem; font-weight:800;">🚨 4. เทียบสีเสมหะจากภาพถ่ายจริง &amp; ลักษณะแผลเจาะคอ</h2>
-          <a href="tel:1669" class="btn btn-danger" style="text-decoration:none;">📞 โทรฉุกเฉิน 1669</a>
+          <h2 style="font-size:1.18rem; font-weight:800;">4. เทียบสีเสมหะจากภาพถ่ายจริง &amp; ลักษณะแผลเจาะคอ</h2>
+          <a href="tel:1669" class="btn btn-danger" style="text-decoration:none;">โทรฉุกเฉิน 1669</a>
         </div>
 
         <div style="margin-bottom:1.1rem;">
@@ -272,13 +325,13 @@
     </section>
 
     <!-- ================================================================= -->
-    <!-- TAB 5: สมุดพก                                                     -->
+    <!-- TAB 5: สมุดพก -->
     <!-- ================================================================= -->
     <section id="view-eval" class="view-section">
       <div class="notebook-card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; border-bottom:2px dashed #b7c697; padding-bottom:0.85rem; margin-bottom:0.9rem;">
           <div>
-            <span class="badge badge-teal" style="font-size:0.85rem;">📘 สมุดพกประจำตัวผู้ดูแล</span>
+            <span class="badge badge-teal" style="font-size:0.85rem;">สมุดพกประจำตัวผู้ดูแล</span>
             <h2 style="font-size:1.25rem; font-weight:800; margin-top:0.25rem;">
               สรุปผลการฝึกปฏิบัติและบันทึกการดูแลรายวัน
             </h2>
@@ -294,47 +347,47 @@
           <div class="opd-metric-box">
             <div style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">1. ผลประเมินความสามารถ 8 ข้อ</div>
             <div class="metric-val" id="opdCardEvalScore">8 / 8 (100%)</div>
-            <span id="opdCardEvalBadge" class="badge badge-green">✅ ผ่านเกณฑ์มาตรฐาน</span>
+            <span id="opdCardEvalBadge" class="badge badge-green">ผ่านเกณฑ์มาตรฐาน</span>
           </div>
           <div class="opd-metric-box">
-            <div style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">2. จำนวนครั้งที่ปฏิบัติสะสม</div>
+            <div style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">2. ขั้นตอนที่ปฏิบัติและบันทึกแล้ว</div>
             <div class="metric-val" id="opdCardLogCount">1 ครั้ง</div>
-            <span id="opdCardAdherenceBadge" class="badge badge-teal">บันทึกอัตโนมัติ</span>
+            <span id="opdCardStepRecordsCount" class="badge badge-teal">บันทึกอัตโนมัติรายขั้นตอน</span>
           </div>
           <div class="opd-metric-box">
             <div style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">3. สถานะเสมหะและแผลล่าสุด</div>
-            <div class="metric-val" id="opdCardClinicalStatus" style="font-size:1.15rem; color:#525c32;">✅ ปกติ</div>
+            <div class="metric-val" id="opdCardClinicalStatus" style="font-size:1.15rem; color:#525c32;">ปกติ</div>
             <span id="opdCardRiskBadge" class="badge badge-green">เสมหะขาวใส แผลแห้งดี</span>
           </div>
         </div>
 
         <div style="background:#ffffff; border:1.5px solid var(--border); border-radius:14px; padding:1rem; margin-bottom:1rem;">
           <div style="font-weight:800; font-size:0.95rem; margin-bottom:0.65rem; color:var(--spinach-dark);">
-            ✍️ บันทึกการดูแลประจำวัน
+             บันทึกการดูแลประจำวัน
           </div>
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:0.75rem;">
             <div>
               <label style="font-size:0.8rem; font-weight:700;">กิจกรรมที่ปฏิบัติเสร็จสิ้น:</label>
               <select id="logActivity" class="form-control" onchange="autoLogNotebookSelection()">
-                <option value="ทำแผลเจาะคอ + ล้างท่อชั้นในครบขั้นตอน">🩹🧼 ทำแผลเจาะคอ + ล้างท่อชั้นในครบขั้นตอน</option>
-                <option value="ถอดล้างท่อชั้นในอย่างเดียว">🧼 ถอดล้างท่อชั้นในอย่างเดียว</option>
-                <option value="ดูดเสมหะ + พ่นละอองไอน้ำ">🫧💨 ดูดเสมหะ + พ่นละอองไอน้ำ</option>
-                <option value="เปลี่ยนสายผูกท่อร่วมกับผู้ช่วย 2 คน">👥✌️ เปลี่ยนสายผูกท่อ 2 คน</option>
+                <option value="ล้างท่อหลอดลมคอชั้นในครบ 7 ขั้นตอน (แช่ 5–10 นาที • ล้าง 0.9% NSS)">ล้างท่อชั้นในครบ 7 ขั้นตอน (ตามคู่มือ)</option>
+                <option value="ทำแผลเจาะคอครบ 7 ขั้นตอน (75% แอลกอฮอล์ 5–10 ซม. + 0.9% NSS + ก๊อซพับครึ่งซ้าย-ขวา)">ทำแผลเจาะคอครบ 7 ขั้นตอน + รองก๊อซพับครึ่ง</option>
+                <option value="ดูดเสมหะ + พ่นละอองไอน้ำ 0.9% NSS">ดูดเสมหะ + พ่นละอองไอน้ำ</option>
+                <option value="ตรวจประเมินสภาพท่อและแผลประจำวัน">ตรวจประเมินสภาพท่อและแผลประจำวัน</option>
               </select>
             </div>
             <div>
               <label style="font-size:0.8rem; font-weight:700;">ลักษณะเสมหะและแผลที่พบ:</label>
               <select id="logSecretion" class="form-control" onchange="autoLogNotebookSelection()">
-                <option value="ปกติ: เสมหะขาวใส แผลแห้งสะอาดดี">✅ ปกติ: เสมหะขาวใส แผลแห้งสะอาดดี</option>
-                <option value="เฝ้าระวัง: เสมหะเหนียวข้น">⚠️ เฝ้าระวัง: เสมหะเหนียวข้น</option>
-                <option value="เฝ้าระวัง: เสมหะเหลือง/เขียว หรือผิวรอบแผลแดงชื้น">🟠 ผิดปกติ: เสมหะเหลือง/เขียว หรือแผลแดงชื้น</option>
-                <option value="ฉุกเฉิน: มีเลือดสด / หอบเหนื่อย / ท่อตัน">🚨 ฉุกเฉิน: มีเลือดสด / หอบเหนื่อย / ท่อตัน</option>
+                <option value="ปกติ: เสมหะขาวใส แผลแห้งสะอาดดี">ปกติ: เสมหะขาวใส แผลแห้งสะอาดดี</option>
+                <option value="เฝ้าระวัง: เสมหะเหนียวข้น">เฝ้าระวัง: เสมหะเหนียวข้น</option>
+                <option value="เฝ้าระวัง: เสมหะเหลือง/เขียว หรือผิวรอบแผลแดงชื้น">ผิดปกติ: เสมหะเหลือง/เขียว หรือแผลแดงชื้น</option>
+                <option value="ฉุกเฉิน: มีเลือดสด / หอบเหนื่อย / ท่อตัน">ฉุกเฉิน: มีเลือดสด / หอบเหนื่อย / ท่อตัน</option>
               </select>
             </div>
           </div>
         </div>
 
-        <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:0.55rem;">📋 รายการความสามารถผู้ดูแล 8 ข้อ</h3>
+        <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:0.55rem;">รายการความสามารถผู้ดูแล 8 ข้อ</h3>
         <div class="eval-table-wrap" style="margin-bottom:1.15rem;">
           <table class="eval-table">
             <thead>
@@ -350,7 +403,23 @@
           </table>
         </div>
 
-        <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:0.55rem;">🕒 ประวัติการปฏิบัติและการดูแลสะสมทั้งหมด</h3>
+        <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:0.55rem;">บันทึกการผ่านแต่ละขั้นตอน (วิดีโอ → สื่อจำลอง → ปฏิบัติจริง → บันทึกผล)</h3>
+        <div class="eval-table-wrap" style="margin-bottom:1.15rem;">
+          <table class="eval-table">
+            <thead>
+              <tr>
+                <th>วัน-เวลาที่บันทึก</th>
+                <th>หมวดหัตถการ</th>
+                <th>ชนิดท่อ</th>
+                <th>ขั้นตอนที่ปฏิบัติสำเร็จ</th>
+                <th>สถานะระบบ</th>
+              </tr>
+            </thead>
+            <tbody id="stepRecordsTableBody"></tbody>
+          </table>
+        </div>
+
+        <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:0.55rem;">ประวัติการปฏิบัติและการดูแลสะสมทั้งหมด</h3>
         <div class="eval-table-wrap">
           <table class="eval-table">
             <thead>
@@ -369,11 +438,11 @@
     </section>
 
     <!-- ================================================================= -->
-    <!-- TAB 6: ADMIN DASHBOARD (Password: dmknj, No Patient PIN Access)   -->
+    <!-- TAB 6: ADMIN DASHBOARD (Password: dmknj, No Patient PIN Access) -->
     <!-- ================================================================= -->
     <section id="view-admin" class="view-section">
       <div id="adminLockScreen" class="admin-lock-box">
-        <div style="font-size:2.6rem; margin-bottom:0.5rem;">🔒</div>
+        <div style="width:48px;height:48px;margin:0 auto 0.6rem;border-radius:12px;background:var(--placid-light);color:var(--placid-dark);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.95rem;border:1.5px solid var(--placid);">ADMIN</div>
         <h2 style="font-size:1.25rem; font-weight:800;">สำหรับผู้ดูแลระบบ (Admin)</h2>
         <p style="font-size:0.85rem; color:var(--text-muted); margin:0.4rem 0 1rem;">
           กรุณากรอกรหัสผ่านผู้ดูแลระบบเพื่อเข้าดูตารางเชื่อมโยงรหัส TH ID กับเลข HN ชื่อ-นามสกุลผู้ป่วย และข้อมูลสถิติทั้งหมด
@@ -381,22 +450,22 @@
         <input type="password" id="adminPassInput" class="form-control" placeholder="กรอกรหัสผ่าน Admin" style="margin-bottom:0.75rem; text-align:center; font-weight:700;" onkeydown="if(event.key==='Enter') unlockAdminDashboard()" />
         <div id="adminLoginError" style="color:var(--merlot-red); font-weight:700; font-size:0.85rem; margin-bottom:0.65rem; display:none;"></div>
         <button class="btn btn-primary" style="width:100%; padding:0.75rem;" onclick="unlockAdminDashboard()">
-          🔓 เข้าสู่ระบบผู้ดูแล
+           เข้าสู่ระบบผู้ดูแล
         </button>
       </div>
 
       <div id="adminDashboardContent" style="display:none;">
         <div style="background:var(--spinach-soft); border:2px solid var(--spinach); border-radius:14px; padding:0.9rem 1.15rem; margin-bottom:1.1rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
           <div>
-            <span class="badge badge-green" id="gsheetConnectionBadge">🔓 โหมดผู้ดูแลระบบ</span>
+            <span class="badge badge-green" id="gsheetConnectionBadge">โหมดผู้ดูแลระบบ</span>
           </div>
           <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
             <a href="https://docs.google.com/spreadsheets/d/1ofEBgJnROBxFv8ofNYSjFl9SaqVXo76ycoQG0BM306I/edit" target="_blank" rel="noopener noreferrer" class="btn btn-success" style="text-decoration:none;">
-              📊 เปิดตารางฐานข้อมูลหลัก
+               เปิดตารางฐานข้อมูลหลัก
             </a>
-            <button class="btn btn-primary" onclick="fetchAdminDataFromGoogleSheets()">🔄 รีเฟรชข้อมูลล่าสุด</button>
-            <button class="btn btn-accent" onclick="exportAdminDataCSV()">📥 ส่งออก CSV</button>
-            <button class="btn btn-danger" onclick="lockAdminDashboard()">🔒 ล็อคหน้าจอ</button>
+            <button class="btn btn-primary" onclick="fetchAdminDataFromGoogleSheets()">รีเฟรชข้อมูลล่าสุด</button>
+            <button class="btn btn-accent" onclick="exportAdminDataCSV()">ส่งออก CSV</button>
+            <button class="btn btn-danger" onclick="lockAdminDashboard()">ล็อคหน้าจอ</button>
           </div>
         </div>
 
@@ -425,7 +494,7 @@
 
         <div class="card">
           <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:0.65rem; color:var(--merlot);">
-            🔐 ตารางเชื่อมโยงรหัส TH ID ↔ เลข HN และชื่อ-นามสกุลผู้ป่วย
+             ตารางเชื่อมโยงรหัส TH ID ↔ เลข HN และชื่อ-นามสกุลผู้ป่วย
           </h3>
           <div class="eval-table-wrap">
             <table class="eval-table">
@@ -445,19 +514,19 @@
         </div>
 
         <div class="card">
-          <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:0.75rem;">📊 อัตราผู้ดูแลทำถูกในแต่ละข้อ (ข้อ 1–8)</h3>
+          <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:0.75rem;">อัตราผู้ดูแลทำถูกในแต่ละข้อ (ข้อ 1–8)</h3>
           <div id="adminRubricBarsContainer"></div>
         </div>
 
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem; margin-bottom:0.85rem;">
-            <h3 style="font-size:1.05rem; font-weight:800;">🗂️ ประวัติการทำหัตถการและการฝึกปฏิบัติทั้งหมดของผู้ป่วย</h3>
+            <h3 style="font-size:1.05rem; font-weight:800;">ประวัติการทำหัตถการและการฝึกปฏิบัติทั้งหมดของผู้ป่วย</h3>
             <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-              <input type="text" id="adminSearchInput" class="form-control" style="width:200px;" placeholder="🔍 ค้นหา TH ID / HN / ชื่อ..." oninput="renderAdminDashboard()" />
+              <input type="text" id="adminSearchInput" class="form-control" style="width:200px;" placeholder="ค้นหา TH ID / HN / ชื่อ..." oninput="renderAdminDashboard()" />
               <select id="adminFilterRisk" class="form-control" style="width:auto;" onchange="renderAdminDashboard()">
                 <option value="all">ทั้งหมด</option>
-                <option value="alert">⚠️ เฉพาะเคสเฝ้าระวัง</option>
-                <option value="normal">✅ เฉพาะเคสปกติ</option>
+                <option value="alert">เฉพาะเคสเฝ้าระวัง</option>
+                <option value="normal">เฉพาะเคสปกติ</option>
               </select>
             </div>
           </div>
@@ -481,7 +550,7 @@
     </section>
 
     <!-- ================================================================= -->
-    <!-- MANDATORY LOGIN & REGISTRATION GATE ON STARTUP (Clean Labels)     -->
+    <!-- MANDATORY LOGIN & REGISTRATION GATE ON STARTUP (Clean Labels) -->
     <!-- ================================================================= -->
     <div id="authModal" class="modal-overlay open mandatory-gate">
       <div class="modal-content">
@@ -500,13 +569,13 @@
               <div style="font-size:0.74rem; color:var(--text-muted); font-weight:600;">Empowering Every Breath, Everywhere.</div>
             </div>
           </div>
-          <button class="btn btn-secondary" id="authCloseBtn" style="padding:0.3rem 0.7rem; display:none;" onclick="closeAuthModal()">✖ ปิด</button>
+          <button class="btn btn-secondary" id="authCloseBtn" style="padding:0.3rem 0.7rem; display:none;" onclick="closeAuthModal()">ปิด</button>
         </div>
 
         <!-- Mode Switcher: Login vs Register -->
         <div style="display:flex; gap:0.5rem; margin-bottom:1rem;">
-          <button class="btn btn-primary" id="btnAuthTabLogin" style="flex:1;" onclick="switchAuthTab('login')">🔑 เข้าสู่ระบบ</button>
-          <button class="btn btn-outline" id="btnAuthTabReg" style="flex:1;" onclick="switchAuthTab('register')">📝 สมัครใช้งานใหม่</button>
+          <button class="btn btn-primary" id="btnAuthTabLogin" style="flex:1;" onclick="switchAuthTab('login')">เข้าสู่ระบบ</button>
+          <button class="btn btn-outline" id="btnAuthTabReg" style="flex:1;" onclick="switchAuthTab('register')">สมัครใช้งานใหม่</button>
         </div>
 
         <!-- Login Form -->
@@ -521,7 +590,7 @@
               <input type="password" id="loginPin" class="form-control" value="1234" placeholder="กรอกรหัส PIN 4 หลัก" />
             </div>
             <button class="btn btn-primary" id="btnSubmitLogin" style="width:100%; padding:0.75rem;" onclick="submitPatientLogin()">
-              ✅ เข้าสู่ระบบ
+               เข้าสู่ระบบ
             </button>
           </div>
         </div>
@@ -545,10 +614,8 @@
               <div>
                 <label style="font-size:0.82rem; font-weight:700;">4. ชนิดท่อเจาะคอ:</label>
                 <select id="regTubeType" class="form-control">
-                  <option value="jackson">ท่อโลหะ Jackson</option>
-                  <option value="shiley">ท่อพลาสติก Shiley</option>
-                  <option value="fenestrated">ท่อมีรูพูด Fenestrated</option>
-                  <option value="ttube">ท่อตัวที T-Tube</option>
+                  <option value="jackson">1. ท่อแบบโลหะ (Jackson tube)</option>
+                  <option value="shiley">2. ท่อแบบพลาสติกหรือซิลิโคน (Shiley tube)</option>
                 </select>
               </div>
               <div>
@@ -557,7 +624,7 @@
               </div>
             </div>
             <button class="btn btn-primary" id="btnSubmitRegister" style="width:100%; padding:0.75rem; margin-top:0.35rem;" onclick="submitPatientRegistration()">
-              ✅ สมัครใช้งาน
+               สมัครใช้งาน
             </button>
           </div>
         </div>
@@ -610,6 +677,8 @@
     </div>
   </footer>
 
+  <input type="file" id="localVideoFileInput" accept="video/mp4,video/webm,video/quicktime" style="display:none;" onchange="handleLocalVideoFileUpload(event)" />
+  <script src="https://www.youtube.com/iframe_api" async></script>
   <script src="app.js"></script>
 </body>
 </html>
